@@ -15,16 +15,26 @@
     },
     "dashboard": {
         "title": "Expense Tracker",
+        "overview": "Your financial space",
+        "overviewDescription": "A simple, clear view of your expenses and activity.",
+        "summary": "Expense summary",
         "addExpense": "Add New Expense",
+        "quickEntry": "Quick entry",
+        "activity": "Recent activity",
         "yourExpenses": "Your Expenses",
         "description": "Description",
         "amount": "Amount",
         "date": "Date",
+        "records": "records",
         "noExpenses": "No expenses recorded yet.",
+        "emptyTitle": "You're all caught up",
         "action": "Action",
         "confirmDelete": "Are you sure?",
         "totalExpenses": "Total Expenses",
-        "totalAmount": "Total Amount"
+        "totalAmount": "Total Amount",
+        "textSize": "Text size",
+        "appearance": "Appearance",
+        "language": "Language"
     },
     "auth": {
         "noAccount": "Don't have an account?",
