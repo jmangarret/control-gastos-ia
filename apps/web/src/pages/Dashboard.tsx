@@ -59,143 +59,254 @@ const Dashboard: React.FC = () => {
     };
 
     const totalAmount = expenses.reduce((sum, expense) => sum + expense.amount, 0);
+    const currency = new Intl.NumberFormat(i18n.language, {
+        style: 'currency',
+        currency: 'USD',
+    });
+    const userInitial = user?.name?.trim().charAt(0).toUpperCase() || '?';
 
     return (
-        <div className="min-h-screen transition-colors duration-300 flex flex-col bg-[var(--bg-base)] text-[var(--text-base)]">
-            <header className="bg-[var(--bg-card)] shadow p-4 flex justify-between items-center z-10 sticky top-0 border-b border-[var(--border-color)]">
-                <h1 className="text-xl font-bold text-[var(--text-base)] hidden md:block">{t('dashboard.title')}</h1>
-                <div className="flex items-center gap-4 ml-auto">
-                    <span className="text-[var(--text-muted)] text-sm hidden sm:inline">{t('common.welcome', { name: user?.name })}</span>
+        <div className="dashboard-page min-h-screen flex flex-col bg-[var(--bg-base)] text-[var(--text-base)]">
+            <header className="dashboard-header sticky top-0 z-10 border-b border-[var(--border-color)]">
+                <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-4 px-4 py-3 md:px-8">
+                    <div className="flex min-w-0 items-center gap-3">
+                        <div className="dashboard-brand-mark" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M4 17.5 9 12l3.5 3.5L20 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                <path d="M14.5 7H20v5.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                        </div>
+                        <div className="min-w-0">
+                            <h1 className="truncate text-sm font-bold tracking-tight sm:text-base">{t('dashboard.title')}</h1>
+                            <p className="hidden text-xs text-[var(--text-muted)] sm:block">{t('dashboard.overview')}</p>
+                        </div>
+                    </div>
 
-                    <select
-                        onChange={(e) => setFontSize(e.target.value as FontSize)}
-                        value={fontSize}
-                        className="px-2 py-1 rounded bg-[var(--bg-card)] text-[var(--text-base)] border border-[var(--border-color)] focus:ring-2 focus:ring-[var(--primary)] text-sm"
-                    >
-                        <option value="small10">Aa (Muy Pequeño)</option>
-                        <option value="small">Aa (Pequeño)</option>
-                        <option value="medium">Aa (Normal)</option>
-                        <option value="large">Aa (Grande)</option>
-                    </select>
+                    <div className="ml-auto flex flex-wrap items-center justify-end gap-2 sm:gap-3">
+                        <div className="dashboard-user hidden items-center gap-2 sm:flex">
+                            <span className="dashboard-avatar" aria-hidden="true">{userInitial}</span>
+                            <span className="max-w-36 truncate text-sm font-medium">{t('common.welcome', { name: user?.name })}</span>
+                        </div>
 
-                    <select
-                        onChange={(e) => {
-                            const val = e.target.value as any;
-                            setTheme(val);
-                        }}
-                        value={theme}
-                        className="px-2 py-1 rounded bg-[var(--bg-card)] text-[var(--text-base)] border border-[var(--border-color)] focus:ring-2 focus:ring-[var(--primary)] text-sm"
-                    >
-                        <option value="light">Light</option>
-                        <option value="dark">Dark</option>
-                        <option value="midnight">Midnight</option>
-                        <option value="forest">Forest</option>
-                        <option value="sunset">Sunset</option>
-                        <option value="ocean">Ocean</option>
-                    </select>
-                    <select
-                        onChange={(e) => i18n.changeLanguage(e.target.value)}
-                        value={i18n.language}
-                        className="px-2 py-1 rounded bg-[var(--bg-card)] text-[var(--text-base)] border border-[var(--border-color)] focus:ring-2 focus:ring-[var(--primary)] text-sm"
-                    >
-                        <option value="es">ES</option>
-                        <option value="en">EN</option>
-                    </select>
+                        <label className="sr-only" htmlFor="font-size">{t('dashboard.textSize')}</label>
+                        <select
+                            id="font-size"
+                            onChange={(e) => setFontSize(e.target.value as FontSize)}
+                            value={fontSize}
+                            aria-label={t('dashboard.textSize')}
+                            className="dashboard-select"
+                        >
+                            <option value="small10">Aa (Muy Pequeño)</option>
+                            <option value="small">Aa (Pequeño)</option>
+                            <option value="medium">Aa (Normal)</option>
+                            <option value="large">Aa (Grande)</option>
+                        </select>
 
-                    <button onClick={logout} className="text-red-500 hover:text-red-700 font-medium text-sm">{t('common.logout')}</button>
+                        <label className="sr-only" htmlFor="theme">{t('dashboard.appearance')}</label>
+                        <select
+                            id="theme"
+                            onChange={(e) => setTheme(e.target.value as typeof theme)}
+                            value={theme}
+                            aria-label={t('dashboard.appearance')}
+                            className="dashboard-select"
+                        >
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                            <option value="midnight">Midnight</option>
+                            <option value="forest">Forest</option>
+                            <option value="sunset">Sunset</option>
+                            <option value="ocean">Ocean</option>
+                        </select>
+
+                        <label className="sr-only" htmlFor="language">{t('dashboard.language')}</label>
+                        <select
+                            id="language"
+                            onChange={(e) => i18n.changeLanguage(e.target.value)}
+                            value={i18n.language}
+                            aria-label={t('dashboard.language')}
+                            className="dashboard-select dashboard-language"
+                        >
+                            <option value="es">ES</option>
+                            <option value="en">EN</option>
+                        </select>
+
+                        <button onClick={logout} className="dashboard-logout">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M10 17l5-5-5-5M15 12H3m9-7h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                            <span className="hidden sm:inline">{t('common.logout')}</span>
+                        </button>
+                    </div>
                 </div>
             </header>
 
-            <main className="flex-grow p-4 md:p-8 max-w-5xl mx-auto w-full space-y-6">
-
-                {/* Summary Cards */}
-                {/* Summary Cards */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="bg-[var(--bg-card)] p-6 rounded-lg shadow-sm border border-[var(--border-color)]">
-                        <h3 className="text-sm font-medium text-[var(--text-muted)] uppercase">{t('dashboard.totalExpenses')}</h3>
-                        <p className="text-3xl font-bold text-[var(--text-base)] mt-2">{expenses.length}</p>
+            <main className="mx-auto w-full max-w-6xl flex-grow space-y-6 px-4 py-6 md:space-y-7 md:px-8 md:py-9">
+                <section className="dashboard-hero dashboard-enter">
+                    <div className="relative z-[1] max-w-2xl">
+                        <p className="dashboard-eyebrow">{t('dashboard.overview')}</p>
+                        <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">{t('common.welcome', { name: user?.name })}</h2>
+                        <p className="mt-3 max-w-xl text-sm leading-6 text-[var(--text-muted)] sm:text-base">{t('dashboard.overviewDescription')}</p>
                     </div>
-                    <div className="bg-[var(--bg-card)] p-6 rounded-lg shadow-sm border border-[var(--border-color)]">
-                        <h3 className="text-sm font-medium text-[var(--text-muted)] uppercase">{t('dashboard.totalAmount')}</h3>
-                        <p className="text-3xl font-bold text-primary-600 dark:text-primary-400 mt-2">${totalAmount.toFixed(2)}</p>
+                    <div className="dashboard-hero-art" aria-hidden="true">
+                        <div className="dashboard-hero-orbit dashboard-hero-orbit-one" />
+                        <div className="dashboard-hero-orbit dashboard-hero-orbit-two" />
+                        <div className="dashboard-hero-symbol">
+                            <svg viewBox="0 0 100 100" fill="none">
+                                <path d="M21 68.5 39.5 48l14 13.5L79 33" stroke="currentColor" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+                                <path d="M62 33h17v17" stroke="currentColor" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+                                <circle cx="23" cy="31" r="5" fill="currentColor" />
+                            </svg>
+                        </div>
                     </div>
-                </div>
+                </section>
 
-                {/* Add Expense Form */}
-                <div className="bg-[var(--bg-card)] p-6 rounded-lg shadow-sm border border-[var(--border-color)]">
-                    <h2 className="text-lg font-semibold mb-4 text-[var(--text-base)]">{t('dashboard.addExpense')}</h2>
-                    <form onSubmit={handleAddExpense} className="flex flex-col md:flex-row gap-4">
-                        <input
-                            type="text"
-                            placeholder={t('dashboard.description')}
-                            className="flex-grow bg-[var(--bg-base)] text-[var(--text-base)] border border-[var(--border-color)] rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent transition-all shadow-sm placeholder-[var(--text-muted)]"
-                            value={description}
-                            onChange={e => setDescription(e.target.value)}
-                            required
-                        />
-                        <input
-                            type="number"
-                            placeholder={t('dashboard.amount')}
-                            className="w-full md:w-32 bg-[var(--bg-base)] text-[var(--text-base)] border border-[var(--border-color)] rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent transition-all shadow-sm placeholder-[var(--text-muted)]"
-                            value={amount}
-                            onChange={e => setAmount(e.target.value)}
-                            required
-                        />
-                        <input
-                            type="date"
-                            className="bg-[var(--bg-base)] text-[var(--text-base)] border border-[var(--border-color)] rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent transition-all shadow-sm"
-                            value={date}
-                            onChange={e => setDate(e.target.value)}
-                            required
-                        />
-                        <button type="submit" className="bg-[var(--primary)] hover:opacity-90 text-[var(--primary-fg)] px-6 py-3 rounded-lg transition-colors duration-200 font-medium shadow-md hover:shadow-lg">
+                <section className="grid gap-4 sm:grid-cols-2" aria-label={t('dashboard.summary')}>
+                    <article className="dashboard-stat-card dashboard-enter dashboard-enter-delay-1">
+                        <div className="dashboard-stat-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+                                <path d="M14 4v4h4M9 13h6M9 16.5h6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                        </div>
+                        <p className="dashboard-stat-label">{t('dashboard.totalExpenses')}</p>
+                        <div className="mt-2 flex items-baseline gap-2">
+                            <p className="dashboard-stat-value">{expenses.length}</p>
+                            <span className="text-sm text-[var(--text-muted)]">{t('dashboard.records')}</span>
+                        </div>
+                        <span className="dashboard-stat-decoration" aria-hidden="true" />
+                    </article>
+
+                    <article className="dashboard-stat-card dashboard-stat-card-accent dashboard-enter dashboard-enter-delay-2">
+                        <div className="dashboard-stat-icon dashboard-stat-icon-accent" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M12 3v18m5-13.5c0-1.4-1.5-2.5-5-2.5s-5 1.1-5 2.5 1.4 2.5 5 3.5 5 2.1 5 3.5-1.5 2.5-5 2.5-5-1.1-5-2.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+                            </svg>
+                        </div>
+                        <p className="dashboard-stat-label">{t('dashboard.totalAmount')}</p>
+                        <p className="dashboard-stat-value mt-2">{currency.format(totalAmount)}</p>
+                        <span className="dashboard-stat-decoration" aria-hidden="true" />
+                    </article>
+                </section>
+
+                <section className="dashboard-panel dashboard-enter dashboard-enter-delay-3">
+                    <div className="dashboard-section-heading">
+                        <div>
+                            <p className="dashboard-eyebrow">{t('dashboard.quickEntry')}</p>
+                            <h2 className="mt-1 text-xl font-semibold tracking-tight">{t('dashboard.addExpense')}</h2>
+                        </div>
+                        <div className="dashboard-section-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                            </svg>
+                        </div>
+                    </div>
+                    <form onSubmit={handleAddExpense} className="dashboard-form">
+                        <div className="dashboard-field dashboard-field-description">
+                            <label htmlFor="expense-description">{t('dashboard.description')}</label>
+                            <input
+                                id="expense-description"
+                                type="text"
+                                placeholder={t('dashboard.description')}
+                                className="dashboard-input"
+                                value={description}
+                                onChange={e => setDescription(e.target.value)}
+                                required
+                            />
+                        </div>
+                        <div className="dashboard-field">
+                            <label htmlFor="expense-amount">{t('dashboard.amount')}</label>
+                            <div className="dashboard-amount-input">
+                                <span aria-hidden="true">$</span>
+                                <input
+                                    id="expense-amount"
+                                    type="number"
+                                    step="0.01"
+                                    placeholder="0.00"
+                                    className="dashboard-input"
+                                    value={amount}
+                                    onChange={e => setAmount(e.target.value)}
+                                    required
+                                />
+                            </div>
+                        </div>
+                        <div className="dashboard-field">
+                            <label htmlFor="expense-date">{t('dashboard.date')}</label>
+                            <input
+                                id="expense-date"
+                                type="date"
+                                className="dashboard-input"
+                                value={date}
+                                onChange={e => setDate(e.target.value)}
+                                required
+                            />
+                        </div>
+                        <button type="submit" className="dashboard-submit">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                            </svg>
                             {t('common.add')}
                         </button>
                     </form>
-                </div>
+                </section>
 
-                {/* Expenses List */}
-                <div className="bg-[var(--bg-card)] rounded-lg shadow-sm overflow-hidden border border-[var(--border-color)]">
-                    <div className="p-4 border-b border-[var(--border-color)] bg-[var(--bg-base)] bg-opacity-50">
-                        <h2 className="text-lg font-semibold text-[var(--text-base)]">{t('dashboard.yourExpenses')}</h2>
+                <section className="dashboard-panel dashboard-enter dashboard-enter-delay-4">
+                    <div className="dashboard-section-heading dashboard-expenses-heading">
+                        <div>
+                            <p className="dashboard-eyebrow">{t('dashboard.activity')}</p>
+                            <h2 className="mt-1 text-xl font-semibold tracking-tight">{t('dashboard.yourExpenses')}</h2>
+                        </div>
+                        <span className="dashboard-count-badge">{expenses.length}</span>
                     </div>
-                    <div className="overflow-x-auto">
-                        <table className="w-full text-left">
-                            <thead className="bg-[var(--bg-base)] text-[var(--text-muted)] uppercase text-sm border-b border-[var(--border-color)]">
-                                <tr>
-                                    <th className="py-3 px-4">{t('dashboard.date')}</th>
-                                    <th className="py-3 px-4">{t('dashboard.description')}</th>
-                                    <th className="py-3 px-4 text-right">{t('dashboard.amount')}</th>
-                                    <th className="py-3 px-4 text-center">{t('dashboard.action')}</th>
-                                </tr>
-                            </thead>
-                            <tbody className="text-[var(--text-base)] divide-y divide-[var(--border-color)]">
-                                {expenses.length === 0 ? (
+
+                    {expenses.length === 0 ? (
+                        <div className="dashboard-empty-state">
+                            <div className="dashboard-empty-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+                                    <path d="M14 4v4h4M9 13h6M9 16.5h3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                                </svg>
+                            </div>
+                            <h3>{t('dashboard.emptyTitle')}</h3>
+                            <p>{t('dashboard.noExpenses')}</p>
+                        </div>
+                    ) : (
+                        <div className="overflow-x-auto">
+                            <table className="dashboard-table w-full text-left">
+                                <thead>
                                     <tr>
-                                        <td colSpan={4} className="text-center py-8 text-[var(--text-muted)]">{t('dashboard.noExpenses')}</td>
+                                        <th>{t('dashboard.date')}</th>
+                                        <th>{t('dashboard.description')}</th>
+                                        <th className="text-right">{t('dashboard.amount')}</th>
+                                        <th className="text-center">{t('dashboard.action')}</th>
                                     </tr>
-                                ) : (
-                                    expenses.map(expense => (
-                                        <tr key={expense.id} className="hover:bg-[var(--bg-base)] transition-colors">
-                                            <td className="py-3 px-4 whitespace-nowrap">{new Date(expense.date).toLocaleDateString()}</td>
-                                            <td className="py-3 px-4 font-medium">{expense.description}</td>
-                                            <td className="py-3 px-4 text-right font-medium text-[var(--text-base)]">${expense.amount.toFixed(2)}</td>
-                                            <td className="py-3 px-4 text-center">
+                                </thead>
+                                <tbody>
+                                    {expenses.map(expense => (
+                                        <tr key={expense.id}>
+                                            <td className="whitespace-nowrap">
+                                                <span className="dashboard-date-cell">{new Date(expense.date).toLocaleDateString(i18n.language)}</span>
+                                            </td>
+                                            <td className="font-medium">{expense.description}</td>
+                                            <td className="text-right font-semibold">{currency.format(expense.amount)}</td>
+                                            <td className="text-center">
                                                 <button
                                                     onClick={() => handleDelete(expense.id)}
-                                                    className="text-red-500 hover:text-red-700 transition-colors p-1"
+                                                    className="dashboard-delete"
                                                     title={t('common.delete')}
+                                                    aria-label={`${t('common.delete')} ${expense.description}`}
                                                 >
-                                                    &times;
+                                                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                                        <path d="M4.5 7h15M10 11v6m4-6v6M6.5 7l.8 13h9.4l.8-13M9 7V4h6v3" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                                                    </svg>
                                                 </button>
                                             </td>
                                         </tr>
-                                    ))
-                                )}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    )}
+                </section>
             </main>
             <ChatAssistant />
         </div>

@@ -15,16 +15,26 @@
     },
     "dashboard": {
         "title": "Control de Gastos",
+        "overview": "Tu espacio financiero",
+        "overviewDescription": "Una mirada sencilla y clara a tus gastos y movimientos.",
+        "summary": "Resumen de gastos",
         "addExpense": "Agregar Nuevo Gasto",
+        "quickEntry": "Registro rápido",
+        "activity": "Actividad reciente",
         "yourExpenses": "Tus Gastos",
         "description": "Descripción",
         "amount": "Monto",
         "date": "Fecha",
+        "records": "registros",
         "noExpenses": "No hay gastos registrados.",
+        "emptyTitle": "Todo está en orden",
         "action": "Acción",
         "confirmDelete": "¿Estás seguro?",
         "totalExpenses": "Total de Gastos",
-        "totalAmount": "Monto Total"
+        "totalAmount": "Monto Total",
+        "textSize": "Tamaño del texto",
+        "appearance": "Apariencia",
+        "language": "Idioma"
     },
     "auth": {
         "noAccount": "¿No tienes una cuenta?",
